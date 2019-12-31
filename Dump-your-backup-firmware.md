@@ -38,7 +38,7 @@ Creating 6 MTD partitions on "NOR_FLASH":
 0x000000fe0000-0x000000ff0000 : "vd1"
 0x000000ff0000-0x000001000000 : "conf"
 ```
-The partitions that interest us are obviously "ROOTFS" (mtd2) and "HOME" (mtd3) so we have to write down the informations regarding the starting address (1st column), the ending address (2nd column) and the length (the difference) beacuse we will need them later.
+The partitions that interest us are obviously "ROOTFS" (mtd2) and "HOME" (mtd3) so we have to write down the informations regarding the starting address (1st column), the ending address (2nd column) and the length (the difference) becuse we will need them later.
 
 # Prepare the software
 Before you proceed to dump the partitions, prepare a python script with the following content (thanks to @IonAgorria):
