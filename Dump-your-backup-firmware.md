@@ -1,6 +1,7 @@
 To save a restorable backup of your cam you need 2 files:
 * sys_xxx
 * home_xxx
+
 where xxx is the suffix of your model (i.e. y203c)
 
 The sys file is the root file system and the home file is the home partition (mounted on /home).
