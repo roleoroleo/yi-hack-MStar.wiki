@@ -9,9 +9,11 @@ Both files are jffs2 images.
 To save these files without a previous hack, you need to extract them through a serial connection.
 So you need some manual skills because you have to solder 3 wires.
 
+# Physical connection
 1. Open the cam removing screws.
 2. Find the 3 uart pads.
-Where are they? It depends on the model and it's not simple to identify it.
+Where are they?
+It depends on the model and it's not simple to identify them.
 Example:
 ![uart pads](https://user-images.githubusercontent.com/30877356/66596004-000c3d00-eb94-11e9-8015-a71412c53627.jpg)
 3. Connect the pads to a ttl-rs232/usb adapter (rx, tx and GND).
@@ -24,6 +26,21 @@ Otherwise, restart from point 2.
 
 Now you have a physical connection to the cam and you have a dump of the boot log (you could analyze it to get some info).
 
+# Analyze the log
+In the log you will find the mtd partitions list.
+Example:
+```
+Creating 6 MTD partitions on "NOR_FLASH":
+0x000000000000-0x000000050000 : "BOOT"
+0x000000050000-0x0000001d0000 : "KERNEL"
+0x0000001d0000-0x0000003b0000 : "ROOTFS"
+0x0000003b0000-0x000000fe0000 : "HOME"
+0x000000fe0000-0x000000ff0000 : "vd1"
+0x000000ff0000-0x000001000000 : "conf"
+```
+The partitions that interest us are obviously "ROOTFS" (mtd2) and "HOME" (mtd3) so we have to write down the informations regarding the starting address (1st column), the ending address (2nd column) and the length (the difference) beacuse we will need them later.
+
+# Prepare the software
 Before you proceed to dump the partitions, prepare a python script with the following content (thanks to @IonAgorria):
 ```
 #!/usr/bin/env python3
@@ -292,11 +309,12 @@ def main():
 main()
 ```
 
-Dump sys_xxx (rootfs):
+# Dump sys_xxx (rootfs):
 1. Open putty with logging enabled.
 2. Switch on the cam.
 3. Stop the boot at the U-Boot prompt (should be "MStar #") pressing "Enter".
-4. Run the following commands:
+4. Run the following commands to initialize the SPI bus and copy the partition content to RAM.
+Copy from offset 0x1d0000, length 0x1e0000 to RAM at address 0x21000000:
 ```
 sf probe
 sf read 0x21000000 0x1d0000 0x1e0000
@@ -304,15 +322,17 @@ sf read 0x21000000 0x1d0000 0x1e0000
 5. Close putty.
 6. Open a python 3.x console and run the script with the following options
 ```
-py script.py --timeout 1 --step 64 comX 115200 0x21000000 0x211e0000
+py script.py --timeout 1 --step 64 comX 115200 0x21000000 0x211dffff
 ```
-Where comX is the port of your serial adapter.
+Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x211dffff is the RAM end address.
+7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
 
-Dump home_xxx (home partition):
+# Dump home_xxx (home partition):
 1. Open putty with logging enabled.
 2. Switch on the cam.
 3. Stop the boot at the U-Boot prompt (should be "MStar #") pressing "Enter".
-4. Run the following commands:
+4. Run the following commands to initialize the SPI bus and copy the partition content to RAM.
+Copy from offset 0x3b0000, length 0xc30000 to RAM at address 0x21000000:
 ```
 sf probe
 sf read 0x21000000 0x3b0000 0xc30000
@@ -320,6 +340,14 @@ sf read 0x21000000 0x3b0000 0xc30000
 5. Close putty.
 6. Open a python 3.x console and run the script with the following options
 ```
-py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c30000
+py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2ffff
 ```
-Where comX is the port of your serial adapter.
+Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x21c2ffff is the RAM end address.
+7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
+
+# Notes
+Please note that rootfs partition contains a file /etc/back.bin with a backup of your configuration (WiFi SSID, password, etc...). If you want to clean it, unpack the file system using jefferson and repack it using mkfs.jffs2.
+
+1. jefferson sys_xxx.old -d outdir
+2. Clean...
+3. mkfs.jffs2 -l -e 0x10000 -r outdir -o sys_xxx.new
