@@ -353,3 +353,5 @@ Please note that rootfs partition contains a file /etc/back.bin with a backup of
 * jefferson sys_xxx.old -d outdir
 * Clean...
 * mkfs.jffs2 -l -e 0x10000 -r outdir -o sys_xxx.new
+
+If you want to reduce the file size unpack and repack home_xxx also.
