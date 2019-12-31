@@ -320,10 +320,8 @@ sf probe
 sf read 0x21000000 0x1d0000 0x1e0000
 ```
 5. Close putty.
-6. Open a python 3.x console and run the script with the following options
-```
-py script.py --timeout 1 --step 64 comX 115200 0x21000000 0x211dffff
-```
+6. Open a python 3.x console and run the script with the following options:
+`py script.py --timeout 1 --step 64 comX 115200 0x21000000 0x211dffff`
 Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x211dffff is the RAM end address.
 
 7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
@@ -339,10 +337,8 @@ sf probe
 sf read 0x21000000 0x3b0000 0xc30000
 ```
 5. Close putty.
-6. Open a python 3.x console and run the script with the following options
-```
-py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2ffff
-```
+6. Open a python 3.x console and run the script with the following options:
+`py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2ffff`
 Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x21c2ffff is the RAM end address.
 
 7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
@@ -350,6 +346,6 @@ Where comX is the port of your serial adapter, 0x21000000 is the RAM start addre
 # Notes
 Please note that rootfs partition contains a file /etc/back.bin with a backup of your configuration (WiFi SSID, password, etc...). If you want to clean it, unpack the file system using jefferson and repack it using mkfs.jffs2.
 
-1. jefferson sys_xxx.old -d outdir
-2. Clean...
-3. mkfs.jffs2 -l -e 0x10000 -r outdir -o sys_xxx.new
+* jefferson sys_xxx.old -d outdir
+* Clean...
+* mkfs.jffs2 -l -e 0x10000 -r outdir -o sys_xxx.new
