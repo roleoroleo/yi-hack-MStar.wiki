@@ -41,7 +41,7 @@ Creating 6 MTD partitions on "NOR_FLASH":
 The partitions that interest us are obviously "ROOTFS" (mtd2) and "HOME" (mtd3) so we have to write down the informations regarding the starting address (1st column), the ending address (2nd column) and the length (the difference) becuse we will need them later.
 
 # Prepare the software
-Before you proceed to dump the partitions, prepare a python script with the following content (thanks to @IonAgorria):
+Before you proceed to dump the partitions, prepare a python script named dump.py with the following content (thanks to @IonAgorria):
 ```
 #!/usr/bin/env python3
 __author__ = 'Ion Agorria'
@@ -309,6 +309,47 @@ def main():
 main()
 ```
 
+And another python script named swap.py with the following content:
+```
+#!/usr/bin/env python3
+import os
+import sys, getopt
+
+def main(argv):
+	inputfile = ''
+	outputfile = ''
+	try:
+		opts, args = getopt.getopt(argv,"hi:o:",["ifile=","ofile="])
+	except getopt.GetoptError:
+		print('swap.py -i <inputfile> -o <outputfile>')
+		sys.exit(2)
+	for opt, arg in opts:
+		if opt == '-h':
+			print('swap.py -i <inputfile> -o <outputfile>')
+			sys.exit()
+		elif opt in ("-i", "--ifile"):
+			inputfile = arg
+		elif opt in ("-o", "--ofile"):
+			outputfile = arg
+	print('Input file is "', inputfile)
+	print('Output file is "', outputfile)
+
+	fi = open(inputfile, 'rb')
+	fo = open(outputfile, 'wb')
+
+	while True:
+		a = fi.read(4)
+		if (not a):
+			break
+		fo.write(a[::-1])
+
+	fi.close
+	fo.close
+
+if __name__ == "__main__":
+   main(sys.argv[1:])
+```
+
 # Dump sys_xxx (rootfs):
 1. Open putty with logging enabled.
 2. Switch on the cam.
@@ -345,13 +386,23 @@ py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2fff0
 ```
 Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x21c2fff0 is the RAM end address (-16 bytes).
 
-7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
+7. Save the file as home_xxx, where xxx is the suffix of your model (i.e. y203c)
+
+# Swap endianness
+The file dumped with the previous procedure have one last problem. Before they can be mounted as jffs2 filesystem or used for a restore, they must be reordered because the endianness is wrong.
+Run the swap.py script:
+```
+py swap.py -i sys_xxx -o sys_xxx.swapped
+py swap.py -i home_xxx -o home_xxx.swapped
+```
 
 # Notes
 Please note that rootfs partition contains a file /etc/back.bin with a backup of your configuration (WiFi SSID, password, etc...). If you want to clean it, unpack the file system using jefferson and repack it using mkfs.jffs2.
 
-* jefferson sys_xxx.old -d outdir
+* jefferson sys_xxx.swapped -d outdir
 * Clean...
-* mkfs.jffs2 -l -e 0x10000 -r outdir -o sys_xxx.new
+* mkfs.jffs2 -l -e 0x10000 -r outdir -o sys_xxx.final
 
 If you want to reduce the file size unpack and repack home_xxx also.
+* jefferson home_xxx.swapped -d outdir
+* mkfs.jffs2 -l -e 0x10000 -r outdir -o home_xxx.final
