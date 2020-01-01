@@ -363,7 +363,7 @@ sf read 0x21000000 0x1d0000 0x1e0000
 5. Close putty.
 6. Open a python 3.x console and run the script with the following options:
 ```
-py script.py --timeout 1 --step 64 comX 115200 0x21000000 0x211dfff0
+py dump.py --timeout 1 --step 64 comX 115200 0x21000000 0x211dfff0
 ```
 Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x211dfff0 is the RAM end address (-16 bytes).
 
@@ -382,7 +382,7 @@ sf read 0x21000000 0x3b0000 0xc30000
 5. Close putty.
 6. Open a python 3.x console and run the script with the following options:
 ```
-py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2fff0
+py dump.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2fff0
 ```
 Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x21c2fff0 is the RAM end address (-16 bytes).
 
