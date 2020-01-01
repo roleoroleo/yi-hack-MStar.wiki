@@ -324,7 +324,7 @@ sf read 0x21000000 0x1d0000 0x1e0000
 ```
 py script.py --timeout 1 --step 64 comX 115200 0x21000000 0x211dfff0
 ```
-Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x211dffff is the RAM end address.
+Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x211dfff0 is the RAM end address (-16 bytes).
 
 7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
 
@@ -343,7 +343,7 @@ sf read 0x21000000 0x3b0000 0xc30000
 ```
 py script.py --timeout 1 --step 64 com4 115200 0x21000000 0x21c2fff0
 ```
-Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x21c2ffff is the RAM end address.
+Where comX is the port of your serial adapter, 0x21000000 is the RAM start address and 0x21c2fff0 is the RAM end address (-16 bytes).
 
 7. Save the file as sys_xxx, where xxx is the suffix of your model (i.e. y203c)
 
