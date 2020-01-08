@@ -6,5 +6,5 @@ How to set the timezone
 ```
 echo yourTZstring > /etc/TZ
 ```
-e.g. for Europe/Rome set ```echo CET-1CEST,M3.5.0,M10.5.0/3 > /etc/TZ``` 
+e.g. for Europe/Rome set `echo CET-1CEST,M3.5.0,M10.5.0/3 > /etc/TZ`
 4. Reboot the camera: reboot
