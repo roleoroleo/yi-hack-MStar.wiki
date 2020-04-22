@@ -1,5 +1,3 @@
-# Web services description
-
 There are web services useful for many functions. The default format is JSON (or JPG for images).
 
 ## Snapshot
