@@ -4,6 +4,7 @@ There are web services useful for many functions. The default format is JSON (or
 http://IP:8080/cgi-bin/snapshot.sh?res=RESOLUTION&watermark=WATERMARK
 
 RES: high or low (default high)
+
 WATERMARK: yes or no (default no)
 
 ## Motion events management
@@ -26,20 +27,35 @@ Remove file /tmp/sd/record/2020Y01M01D01H/00M00S60.mp4
 http://IP:8080/cgi-bin/getlastrecordedvideo.sh
 
 Get video recorded.
+
 Use. Available variables:
+
 "oldness" variable. Defines which video to retrieve..
+
 - "0" (default) or "1" means latest already available.
+
 - greater than "0" specifies the oldness, so "3" means the third oldest video. Only looks into the current hour folder. So if value is greater than the videos in the latest hour folder, the last one will be sent.
+
 - negative value (e.g. "-1") means to wait for the next available video. Only works if a video is already being recorded, max. time to wait 80 seconds.
+
 "type" variable. Defines what to retrieve.
+
 - "1" (default). Gets relative name in the format of DIR/VIDEO.mp4
+
 - "2". Gets full URL video.
+
 - "3". Gets the video itself as video/mp4 inline.
+
 - "4". Gets the video itself as video/mp4 attachment.
+
+
 Examples of use:
 http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=-1&type=4 -- Wait for a new video and sends it as an attachment.
+
 http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=-1&type=3 -- Wait for a new video and shows it inline in the browser.
+
 http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?type=1            -- Send the relative route of the last available video.
+
 http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=2&type=2  -- Send the URL of the second to last available video.
 
 ## Configuration
@@ -51,7 +67,6 @@ http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
 | mqtt | Update mqtt configuration |
 | camera | Update camera settings |
 
-http://IP:8080/cgi-bin/hostname.js
 http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 
 | CONF | action |
@@ -64,6 +79,9 @@ Need POST mehod with a json file.
 
 http://IP:8080/cgi-bin/status.json
 Status information.
+
+http://IP:8080/cgi-bin/hostname.js
+Get hostname.
 
 ## Camera settings
 http://IP:8080/cgi-bin/camera_settings.sh?conf=value
@@ -87,8 +105,11 @@ http://IP:8080/cgi-bin/save.sh
 Save configuration to a file.
 
 http://IP:8080/cgi-bin/fw_upgrade.sh?get=info
+
 Get upgrade info.
+
 http://IP:8080/cgi-bin/fw_upgrade.sh?get=upgrade
+
 Start upgrade procedure.
 
 http://IP:8080/cgi-bin/reboot.sh
@@ -99,6 +120,7 @@ Rebot the cam.
 http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION&time=TIME
 
 DIRECTION=left, right, up or down (no default).
+
 TIME=period of movement (default 0.3 s).
 
 http://IP:8080/cgi-bin/preset.sh?num=NUMBER
