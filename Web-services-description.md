@@ -64,9 +64,9 @@ http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
 
 | CONF | action |
 | --- | --- |
-| system | Update system configuration |
-| mqtt | Update mqtt configuration |
-| camera | Update camera settings |
+| system | Get system configuration |
+| mqtt | Get mqtt configuration |
+| camera | Get camera settings |
 
 http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 
