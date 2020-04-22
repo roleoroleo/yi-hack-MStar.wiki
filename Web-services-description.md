@@ -96,7 +96,7 @@ http://IP:8080/cgi-bin/camera_settings.sh?conf=value
 | --- | --- | --- |
 | switch_on | yes/no | Switch on/off the video on the camera |
 | save_video_on_motion | yes/no | If enabled, video will be saved only when a motion is detected. If disabled, video will be always saved. (It takes effect only if recording is enabled)  |
-| sensitivity | yes/no | Detection sensitivity (low, medium or high) |
+| sensitivity | low/medium/high | Detection sensitivity (low, medium or high) |
 | led | yes/no | Set status led on or off |
 | ir | yes/no | Enable IR led for night vision |
 | rotate | yes/no | Enable image rotation for ceiling mount |
@@ -131,11 +131,11 @@ http://IP:8080/cgi-bin/reboot.sh
 ### Move manually
 http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION&time=TIME
 
-DIRECTION=left, right, up or down (no default).
+DIRECTION=left, right, up or down (required option).
 
 TIME=period of movement (default 0.3 s).
 
 ### Go to preset
 http://IP:8080/cgi-bin/preset.sh?num=NUMBER
 
-NUMBER=preset number (no default).
+NUMBER=preset number (required option).
