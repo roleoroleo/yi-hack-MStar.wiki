@@ -8,25 +8,28 @@ RES: high or low (default high)
 WATERMARK: yes or no (default no)
 
 ## Motion events management
+### List directories
 http://IP:8080/cgi-bin/eventsdir.sh
 
 List of directories containing registered mp4 files.
 
+### List files
 http://IP:8080/cgi-bin/eventsfile.sh?dirname=2020Y01M01D01H
 
 List of mp4 files contained in a specific directory.
 
+### Delete directory
 http://IP:8080/cgi-bin/eventsdirdel.sh?dir=2020Y01M01D01H
 
 Remove directory /tmp/sd/record/2020Y01M01D01H (directory containing registered mp4 files).
 
+### Delete file
 http://IP:8080/cgi-bin/eventsfiledel.sh?file=2020Y01M01D01H/00M00S60.mp4
 
 Remove file /tmp/sd/record/2020Y01M01D01H/00M00S60.mp4
 
+### Get recorded videos
 http://IP:8080/cgi-bin/getlastrecordedvideo.sh
-
-Get video recorded.
 
 Use. Available variables:
 
@@ -60,6 +63,7 @@ http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?type=1            -- Send the rel
 http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=2&type=2  -- Send the URL of the second to last available video.
 
 ## Configuration
+### Get configuration
 http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
 
 | CONF | action |
@@ -68,6 +72,7 @@ http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
 | mqtt | Get mqtt configuration |
 | camera | Get camera settings |
 
+### Set configuration
 http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 
 | CONF | action |
@@ -78,13 +83,11 @@ http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 
 Need POST mehod with a json file.
 
+### Get status info
 http://IP:8080/cgi-bin/status.json
 
-Status information.
-
+### Get hostname
 http://IP:8080/cgi-bin/hostname.js
-
-Get hostname.
 
 ## Camera settings
 http://IP:8080/cgi-bin/camera_settings.sh?conf=value
@@ -99,33 +102,38 @@ http://IP:8080/cgi-bin/camera_settings.sh?conf=value
 | rotate | yes/no | Enable image rotation for ceiling mount |
 
 ## Maintenance
+### Load settings from file
 http://IP:8080/cgi-bin/load.sh
 
 Load configuration file (it requires post methid).
 
+### Save settings to file
 http://IP:8080/cgi-bin/save.sh
 
 Save configuration to a file.
 
+### Upgrade firmware
 http://IP:8080/cgi-bin/fw_upgrade.sh?get=info
 
 Get upgrade info.
+
 
 http://IP:8080/cgi-bin/fw_upgrade.sh?get=upgrade
 
 Start upgrade procedure.
 
+### Reboot the cam
 http://IP:8080/cgi-bin/reboot.sh
 
-Rebot the cam.
-
 ## PTZ
+### Move manually
 http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION&time=TIME
 
 DIRECTION=left, right, up or down (no default).
 
 TIME=period of movement (default 0.3 s).
 
+### Go to preset
 http://IP:8080/cgi-bin/preset.sh?num=NUMBER
 
 NUMBER=preset number (no default).
