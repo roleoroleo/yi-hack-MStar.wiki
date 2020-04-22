@@ -1,0 +1,108 @@
+# Web services description
+
+There are web services useful for many functions. The default format is JSON (or JPG for images).
+
+## Snapshot
+http://IP:8080/cgi-bin/snapshot.sh?res=RESOLUTION&watermark=WATERMARK
+
+RES: high or low (default high)
+WATERMARK: yes or no (default no)
+
+## Motion events management
+http://IP:8080/cgi-bin/eventsdir.sh
+
+List of directories containing registered mp4 files.
+
+http://IP:8080/cgi-bin/eventsfile.sh?dirname=2020Y01M01D01H
+
+List of mp4 files contained in a specific directory.
+
+http://IP:8080/cgi-bin/eventsdirdel.sh?dir=2020Y01M01D01H
+
+Remove directory /tmp/sd/record/2020Y01M01D01H (directory containing registered mp4 files).
+
+http://IP:8080/cgi-bin/eventsfiledel.sh?file=2020Y01M01D01H/00M00S60.mp4
+
+Remove file /tmp/sd/record/2020Y01M01D01H/00M00S60.mp4
+
+http://IP:8080/cgi-bin/getlastrecordedvideo.sh
+
+Get video recorded.
+Use. Available variables:
+"oldness" variable. Defines which video to retrieve..
+- "0" (default) or "1" means latest already available.
+- greater than "0" specifies the oldness, so "3" means the third oldest video. Only looks into the current hour folder. So if value is greater than the videos in the latest hour folder, the last one will be sent.
+- negative value (e.g. "-1") means to wait for the next available video. Only works if a video is already being recorded, max. time to wait 80 seconds.
+"type" variable. Defines what to retrieve.
+- "1" (default). Gets relative name in the format of DIR/VIDEO.mp4
+- "2". Gets full URL video.
+- "3". Gets the video itself as video/mp4 inline.
+- "4". Gets the video itself as video/mp4 attachment.
+Examples of use:
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=-1&type=4 -- Wait for a new video and sends it as an attachment.
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=-1&type=3 -- Wait for a new video and shows it inline in the browser.
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?type=1            -- Send the relative route of the last available video.
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=2&type=2  -- Send the URL of the second to last available video.
+
+## Configuration
+http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
+
+| CONF | action |
+| --- | --- |
+| system | Update system configuration |
+| mqtt | Update mqtt configuration |
+| camera | Update camera settings |
+
+http://IP:8080/cgi-bin/hostname.js
+http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
+
+| CONF | action |
+| --- | --- |
+| system | Update system configuration |
+| mqtt | Update mqtt configuration |
+| camera | Update camera settings |
+
+Need POST mehod with a json file.
+
+http://IP:8080/cgi-bin/status.json
+Status information.
+
+## Camera settings
+http://IP:8080/cgi-bin/camera_settings.sh?conf=value
+
+| conf | value | action |
+| --- | --- | --- |
+| switch_on | yes/no | Switch on/off the video on the camera |
+| save_video_on_motion | yes/no | If enabled, video will be saved only when a motion is detected. If disabled, video will be always saved. (It takes effect only if recording is enabled)  |
+| sensitivity | yes/no | Detection sensitivity (low, medium or high) |
+| led | yes/no | Set status led on or off |
+| ir | yes/no | Enable IR led for night vision |
+| rotate | yes/no | Enable image rotation for ceiling mount |
+
+## Maintenance
+http://IP:8080/cgi-bin/load.sh
+
+Load configuration file (it requires post methid).
+
+http://IP:8080/cgi-bin/save.sh
+
+Save configuration to a file.
+
+http://IP:8080/cgi-bin/fw_upgrade.sh?get=info
+Get upgrade info.
+http://IP:8080/cgi-bin/fw_upgrade.sh?get=upgrade
+Start upgrade procedure.
+
+http://IP:8080/cgi-bin/reboot.sh
+
+Rebot the cam.
+
+## PTZ
+http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION&time=TIME
+
+DIRECTION=left, right, up or down (no default).
+TIME=period of movement (default 0.3 s).
+
+http://IP:8080/cgi-bin/preset.sh?num=NUMBER
+
+NUMBER=preset number (no default).
