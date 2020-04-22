@@ -79,9 +79,11 @@ http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 Need POST mehod with a json file.
 
 http://IP:8080/cgi-bin/status.json
+
 Status information.
 
 http://IP:8080/cgi-bin/hostname.js
+
 Get hostname.
 
 ## Camera settings
