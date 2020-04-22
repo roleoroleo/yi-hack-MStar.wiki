@@ -101,6 +101,8 @@ http://IP:8080/cgi-bin/camera_settings.sh?conf=value
 | ir | yes/no | Enable IR led for night vision |
 | rotate | yes/no | Enable image rotation for ceiling mount |
 
+Set camera settings and apply sending commands to the cam.
+
 ## Maintenance
 ### Load settings from file
 http://IP:8080/cgi-bin/load.sh
