@@ -1,5 +1,15 @@
 There are web services useful for many functions. The default format is JSON (or JPG for images).
 
+## Table of Contents
+
+- [Snapshot](#snapshot)
+- [Motion events management](#motion-events-management)
+- [Configuration](#configuration)
+- [Camera settings](#camera-settings)
+- [Maintenance](#maintenance)
+- [Service start and stop](#service-start-and-stop)
+- [PTZ](#ptz)
+
 ## Snapshot
 http://IP:8080/cgi-bin/snapshot.sh?res=RESOLUTION&watermark=WATERMARK
 
@@ -126,6 +136,16 @@ Start upgrade procedure.
 
 ### Reboot the cam
 http://IP:8080/cgi-bin/reboot.sh
+
+### Service start and stop
+http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&PARAM2=PARAM2
+
+| name | action | param1 | param2 | description |
+| --- | --- | --- | --- | --- |
+| rtsp | start/stop | low/high/both  | N/A | Start rtsp: use param1 to set resolution |
+| onvif | start/stop | low/high/both | yes/no | Start onvif: use param1 to set resolution and param2 to set snapshot watermark (param2 is available only if param1 = start |
+| ftpd | start/stop | busybox/pure-ftpd | N/A | Start ftpd: use param1 to set which daemon use |
+| mqtt | start/stop | N/A | N/A | Start mqtt to send motion events to a broker |
 
 ## PTZ
 ### Move manually
