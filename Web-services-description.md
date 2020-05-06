@@ -28,7 +28,11 @@ http://IP:8080/cgi-bin/eventsfile.sh?dirname=2020Y01M01D01H
 
 List of mp4 files contained in a specific directory.
 
-### Delete directory
+### Delete directories
+http://IP:8080/cgi-bin/eventsdirdel.sh?dir=all
+
+Remove all directories (containing registered mp4 files).
+
 http://IP:8080/cgi-bin/eventsdirdel.sh?dir=2020Y01M01D01H
 
 Remove directory /tmp/sd/record/2020Y01M01D01H (directory containing registered mp4 files).
@@ -111,7 +115,7 @@ http://IP:8080/cgi-bin/camera_settings.sh?conf=value
 | ir | yes/no | Enable IR led for night vision |
 | rotate | yes/no | Enable image rotation for ceiling mount |
 
-Send IPC commands to the cam. This method doesn't save configuration to camera.conf (changes are not saved).
+Save settings on camera.conf and send IPC commands to the cam (no reboot is needed).
 
 ## Maintenance
 ### Load settings from file
@@ -138,7 +142,7 @@ Start upgrade procedure.
 http://IP:8080/cgi-bin/reboot.sh
 
 ### Service start and stop
-http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&PARAM2=PARAM2
+http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=PARAM2
 
 | name | action | param1 | param2 | description |
 | --- | --- | --- | --- | --- |
