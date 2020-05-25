@@ -1,4 +1,5 @@
-If you want to configure and use a CN camera outside of China, follow this procedure:
+If you want to configure and use a CN camera outside of China, follow this procedure.
+Tested on Yi 1080p Home 9FCN.
 
 1) use YI HOME from china app store (iOS)
 2) connect to wifi and you shall hear "wifi is connected successfully ... this camera can only be used in China"
