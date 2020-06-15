@@ -389,7 +389,7 @@ Where comX is the port of your serial adapter, 0x21000000 is the RAM start addre
 7. Save the file as home_xxx, where xxx is the suffix of your model (i.e. y203c)
 
 # Swap endianness
-The file dumped with the previous procedure have one last problem. Before they can be mounted as jffs2 filesystem or used for a restore, they must be reordered because the endianness is wrong.
+The files dumped with the previous procedure have one last problem. Before they can be mounted as jffs2 filesystem or used for a restore, they must be reordered because the endianness is wrong.
 Run the swap.py script:
 ```
 py swap.py -i sys_xxx -o sys_xxx.swapped
