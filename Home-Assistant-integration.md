@@ -1,0 +1,60 @@
+# Image support
+This hack implements a standard ONVIF interface, thanks to @KoynovStas - https://github.com/KoynovStas/onvif_srvd
+Configure your cam using standard ONVIF integration in Home Assistant.
+RTSP stream and snapshot feature are supported.
+PTZ is also supported for models that have it.
+
+# Event detection
+The only feature not present in ONVIF is the event detection.
+If you want to use it, configure your cam as a mqtt sensor:
+1. Access to the web interface
+2. Go to MQTT section
+3. Enable mqtt and set the server parameters (ip, port, etc...)
+4. Set the topic prefix (e.g. "home-assistant/kitchen")
+5. Set the topic suffix for motion event (e.g. "motion_detection")
+6. Set the motion start message (e.g. "ON")
+7. Set the motion stop message (e.g. "OFF")
+8. Check the other options if you want to configure video list message and baby crying support.
+9. Check advanced options if you want to change qos or retain parameters.
+10. Save configuration
+
+Configure Home Assistant adding a binary sensor like this.
+
+```
+binary_sensor:
+  - platform: mqtt
+    name: "Motion detection - kitchen"
+    state_topic: "home-assistant/kitchen/motion_detection"
+    payload_on: "ON"
+    qos: 1
+    off_delay: 10
+```
+
+# Download videos
+If you want to donwload videos recorded from the cam you have two ways:
+1. MQTT
+2. Web services
+
+## MQTT method
+1. Configure the topic suffix for video list message in MQTT section
+2. Wait for the json message sent to this topic whem the motion event ends
+Example:
+```
+{
+    "start": "2020-02-01T16:28:27+0200",
+    "end": "2020-02-01T16:29:27+0200",
+    "files": [
+        "2020Y02M01D16H/29M00S60.mp4",
+        "2020Y02M01D16H/28M24S36.mp4"
+    ]
+}
+```
+3. Parse the message and extract the urls (e.g. http://IP-CAM:8080/record/2020Y02M01D16H/28M24S36.mp4)
+4. Get the videos using http get
+
+## Web services method
+1. Wait for mqtt stop message
+2. Call getlastrecordedvideo web service: http://IP-CAM:8080/cgi-bin/getlastrecordedvideo.sh
+3. See the wiki for details: https://github.com/roleoroleo/yi-hack-MStar/wiki/Web-services-description
+
+
