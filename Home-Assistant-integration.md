@@ -40,7 +40,7 @@ If you want to donwload videos recorded from the cam you have two ways:
 
 ## MQTT method
 1. Configure the topic suffix for video list message in MQTT section
-2. Wait for the json message sent to this topic whem the motion event ends
+2. Wait for the json message sent to this topic when the motion event ends
 Example:
 ```
 {
