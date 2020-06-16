@@ -1,3 +1,5 @@
+tested on Home Assistant >= 0.110
+
 # Image support
 This hack implements a standard ONVIF interface, thanks to @KoynovStas - https://github.com/KoynovStas/onvif_srvd
 
