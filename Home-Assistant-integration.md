@@ -33,6 +33,21 @@ binary_sensor:
     off_delay: 10
 ```
 
+You can also set up a cam that displays screenshots during a motion detection event.
+Add the following steps to the previous configuration.
+1. Set the topic suffix for motion event image (e.g. "motion_detection_image")
+2. Check advanced options if you want to change qos or retain parameters.
+3. Save configuration
+
+Configure Home Assistant adding a camera like this.
+
+```
+camera:
+  - platform: mqtt
+    name: "Motion detection image - kitchen"
+    topic: "home-assistant/kitchen/motion_detection_image"
+```
+
 # Download videos
 If you want to donwload videos recorded from the cam you have two ways:
 1. MQTT
