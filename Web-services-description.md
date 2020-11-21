@@ -150,6 +150,7 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 | onvif | start/stop | low/high/both | yes/no | Start onvif: use param1 to set resolution and param2 to set snapshot watermark (param2 is available only if action = start |
 | ftpd | start/stop | busybox/pure-ftpd | N/A | Start ftpd: use param1 to set which daemon use |
 | mqtt | start/stop | N/A | N/A | Start mqtt to send motion events to a broker |
+| mp4record | start/stop | N/A | N/A | Start mp4record (yi program that saves mp4 videos) |
 
 ## PTZ
 ### Move manually
