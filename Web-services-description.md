@@ -11,11 +11,13 @@ There are web services useful for many functions. The default format is JSON (or
 - [PTZ](#ptz)
 
 ## Snapshot
-http://IP:8080/cgi-bin/snapshot.sh?res=RESOLUTION&watermark=WATERMARK
+http://IP:8080/cgi-bin/snapshot.sh?res=RESOLUTION&watermark=WATERMARK&file=FILE
 
 RES: high or low (default high)
 
 WATERMARK: yes or no (default no)
+
+FILE: name of the file you want to save in /tmp/sd/record/
 
 ## Motion events management
 ### List directories
@@ -133,7 +135,6 @@ http://IP:8080/cgi-bin/fw_upgrade.sh?get=info
 
 Get upgrade info.
 
-
 http://IP:8080/cgi-bin/fw_upgrade.sh?get=upgrade
 
 Start upgrade procedure.
@@ -146,11 +147,11 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 
 | name | action | param1 | param2 | description |
 | --- | --- | --- | --- | --- |
-| rtsp | start/stop | low/high/both  | N/A | Start rtsp: use param1 to set resolution |
-| onvif | start/stop | low/high/both | yes/no | Start onvif: use param1 to set resolution and param2 to set snapshot watermark (param2 is available only if action = start |
-| ftpd | start/stop | busybox/pure-ftpd | N/A | Start ftpd: use param1 to set which daemon use |
-| mqtt | start/stop | N/A | N/A | Start mqtt to send motion events to a broker |
-| mp4record | start/stop | N/A | N/A | Start mp4record (yi program that saves mp4 videos) |
+| rtsp | start/stop/status | low/high/both  | N/A | rtsp: use param1 to set resolution |
+| onvif | start/stop/status | low/high/both | yes/no | onvif: use param1 to set resolution and param2 to set snapshot watermark (param2 is available only if action = start |
+| ftpd | start/stop/status | busybox/pure-ftpd | N/A | ftpd: use param1 to set which daemon use |
+| mqtt | start/stop/status | N/A | N/A | mqtt to send motion events to a broker |
+| mp4record | start/stop/status | N/A | N/A | mp4record (yi program that saves mp4 videos) |
 
 ## PTZ
 ### Move manually
