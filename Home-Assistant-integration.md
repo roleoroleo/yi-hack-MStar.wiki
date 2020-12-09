@@ -9,10 +9,12 @@ PTZ is also supported for models that have it.
 
 # Event detection
 The only feature not present in ONVIF is the event detection.
-If you want to use it, configure your cam as a mqtt sensor:
+You can add it through a binary sensor or an MQTT camera
+## Binary sensor
+If you want to use binary sensor, configure your cam as an MQTT sensor:
 1. Access to the web interface
 2. Go to MQTT section
-3. Enable mqtt and set the server parameters (ip, port, etc...)
+3. Enable MQTT and set the server parameters (ip, port, etc...)
 4. Set the topic prefix (e.g. "home-assistant/kitchen")
 5. Set the topic suffix for motion event (e.g. "motion_detection")
 6. Set the motion start message (e.g. "ON")
@@ -33,20 +35,28 @@ binary_sensor:
     off_delay: 10
 ```
 
-You can also set up a cam that displays screenshots during a motion detection event.
-Add the following steps to the previous configuration.
-1. Set the topic suffix for motion event image (e.g. "motion_detection_image")
-2. Check advanced options if you want to change qos or retain parameters.
-3. Save configuration
+When a motion is detected the sensor will turn on.
 
-Configure Home Assistant adding a camera like this.
+## MQTT camera
+If you want to use this feature, configure your cam as an MQTT sensor:
+1. Access to the web interface
+2. Go to MQTT section
+3. Enable MQTT and set the server parameters (ip, port, etc...)
+4. Set the topic prefix (e.g. "home-assistant/kitchen")
+5. Set the topic suffix for jpeg image (e.g. "motion_detection_image")
+6. Check advanced options if you want to change qos or retain parameters.
+7. Save configuration
+
+Configure Home Assistant adding an MQTT camera like this and add, if you want, a picture-glance to lovelace.
 
 ```
 camera:
   - platform: mqtt
-    name: "Motion detection image - kitchen"
-    topic: "home-assistant/kitchen/motion_detection_image"
+    name: "Motion picture - kitchen"
+    topic: home-assistant/kitchen/motion_detection_image
 ```
+
+When a motion is detected a jpeg in binary format will be sent to the topic.
 
 # Download videos
 If you want to donwload videos recorded from the cam you have two ways:
@@ -72,8 +82,6 @@ Example:
 4. Get the videos using http get
 
 ## Web services method
-1. Wait for mqtt stop message
+1. Wait for MQTT stop message
 2. Call getlastrecordedvideo web service: http://IP-CAM:8080/cgi-bin/getlastrecordedvideo.sh
-3. See the wiki for details: https://github.com/roleoroleo/yi-hack-MStar/wiki/Web-services-description
-
-
+3. See the wiki for details: https://github.com/roleoroleo/yi-hack-Allwinner/wiki/Web-services-description
