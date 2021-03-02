@@ -4,7 +4,7 @@ This method only applies if your cam has already been hacked.
 1. Remove power from the cam.
 2. Download the following archive and decompress it to a FAT32 formatted SD card: [sdwifi.tar.gz](https://github.com/roleoroleo/yi-hack-MStar/files/6066994/sdwifi.tar.gz)
 3. Edit the file configure_wifi.cfg according to your needs. Pay attention to the special chars:
-   * Don't use backslash char \
+   * Use only the following special chars: \ | ! " $ % & / ( ) ' ? ^ [ ] @ < > , ; . : - _ 
    * Don't use double quote " around ssid and psk
    * Space chars are allowed
 4. When you open the SD card you must have the yi-hack folder with 3 files inside.
