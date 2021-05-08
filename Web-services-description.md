@@ -12,6 +12,7 @@ There are web services useful for many functions. The default format is JSON (or
 - [Service start and stop](#service-start-and-stop)
 - [PTZ](#ptz)
 - [Audio](#audio)
+- [Wifi](#wifi)
 
 ## Links
 http://IP:8080/cgi-bin/links.sh
