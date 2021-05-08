@@ -208,8 +208,10 @@ http://IP:8080/cgi-bin/wifi.sh?action=save
 
 Add wifi credentials in the payload and send them with the POST method.
 The format must be a json:
+```
 {
 "WIFI_ESSID": "network_essid",
 "WIFI_PASSWORD": "password",
 "WIDI_PASSWORD2": "confirmation password"
 }
+```
