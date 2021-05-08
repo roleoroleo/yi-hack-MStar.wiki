@@ -1,16 +1,23 @@
 tested on Home Assistant >= 0.110
 
-# Image support
+# Custom integration
+If you want to integrate your cam automagically, please visit this repo:
+https://github.com/roleoroleo/yi-hack_ha_integration
+
+# Manual integration
+If you want to create entities manually, read below.
+
+## Image support
 This hack implements a standard ONVIF interface, thanks to @KoynovStas - https://github.com/KoynovStas/onvif_srvd
 
 Configure your cam using standard ONVIF integration in Home Assistant.
 RTSP stream and snapshot feature are supported.
 PTZ is also supported for models that have it.
 
-# Event detection
+## Event detection
 The only feature not present in ONVIF is the event detection.
 You can add it through a binary sensor or an MQTT camera
-## Binary sensor
+### Binary sensor
 If you want to use binary sensor, configure your cam as an MQTT sensor:
 1. Access to the web interface
 2. Go to MQTT section
@@ -37,7 +44,7 @@ binary_sensor:
 
 When a motion is detected the sensor will turn on.
 
-## MQTT camera
+### MQTT camera
 If you want to use this feature, configure your cam as an MQTT sensor:
 1. Access to the web interface
 2. Go to MQTT section
@@ -58,7 +65,7 @@ camera:
 
 When a motion is detected a jpeg in binary format will be sent to the topic.
 
-# Download videos
+## Download videos
 If you want to donwload videos recorded from the cam you have two ways:
 1. MQTT
 2. Web services
@@ -81,7 +88,7 @@ Example:
 3. Parse the message and extract the urls (e.g. http://IP-CAM:8080/record/2020Y02M01D16H/28M24S36.mp4)
 4. Get the videos using http get
 
-## Web services method
+### Web services method
 1. Wait for MQTT stop message
 2. Call getlastrecordedvideo web service: http://IP-CAM:8080/cgi-bin/getlastrecordedvideo.sh
 3. See the wiki for details: https://github.com/roleoroleo/yi-hack-Allwinner/wiki/Web-services-description
