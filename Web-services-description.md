@@ -2,6 +2,7 @@ There are web services useful for many functions. The default format is JSON (or
 
 ## Table of Contents
 
+- [Links](#links)
 - [Snapshot](#snapshot)
 - [Record](#record)
 - [Motion events management](#motion-events-management)
@@ -10,6 +11,12 @@ There are web services useful for many functions. The default format is JSON (or
 - [Maintenance](#maintenance)
 - [Service start and stop](#service-start-and-stop)
 - [PTZ](#ptz)
+- [Audio](#audio)
+
+## Links
+http://IP:8080/cgi-bin/links.sh
+
+Get links for stream and snapshot services
 
 ## Snapshot
 http://IP:8080/cgi-bin/snapshot.sh?res=RESOLUTION&watermark=WATERMARK&file=FILE
@@ -155,6 +162,7 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 | --- | --- | --- | --- | --- |
 | rtsp | start/stop/status | low/high/both  | N/A | rtsp: use param1 to set resolution |
 | onvif | start/stop/status | low/high/both | yes/no | onvif: use param1 to set resolution and param2 to set snapshot watermark (param2 is available only if action = start |
+| wsdd | start/stop/status | N/A | N/A | wsdd: discovery for onvif service |
 | ftpd | start/stop/status | busybox/pure-ftpd | N/A | ftpd: use param1 to set which daemon use |
 | mqtt | start/stop/status | N/A | N/A | mqtt to send motion events to a broker |
 | mp4record | start/stop/status | N/A | N/A | mp4record (yi program that saves mp4 videos) |
@@ -171,3 +179,36 @@ TIME=period of movement (default 0.3 s).
 http://IP:8080/cgi-bin/preset.sh?num=NUMBER
 
 NUMBER=preset number (required option).
+
+## Audio
+Audio from the microphone is available with the rtsp stream.
+Audio to the speaker is sent through 2 web services.
+### Speak
+http://IP:8080/cgi-bin/speak.sh?lang=LANG
+
+LANG=language (en-US, en-GB, de-DE, es-ES, fr-FR, it-IT)
+
+Add the message you want to speech in clear text in the payload and send it with the POST method.
+
+### Speaker
+http://IP:8080/cgi-bin/speaker.sh
+
+Add the raw audio in the payload and send it with the POST method.
+The format must be 16 KHz, 16 bit, mono (S16LE).
+
+## Wifi
+### Scan
+http://IP:8080/cgi-bin/wifi.sh?action=scan
+
+This method scans the wifi networks and returns the list.
+
+## Save
+http://IP:8080/cgi-bin/wifi.sh?action=save
+
+Add wifi credentials in the payload and send them with the POST method.
+The format must be a json:
+{
+"WIFI_ESSID": "network_essid",
+"WIFI_PASSWORD": "password",
+"WIDI_PASSWORD2": "confirmation password"
+}
