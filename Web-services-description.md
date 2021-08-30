@@ -5,6 +5,7 @@ There are web services useful for many functions. The default format is JSON (or
 - [Links](#links)
 - [Snapshot](#snapshot)
 - [Record](#record)
+- [Privacy](#privacy)
 - [Motion events management](#motion-events-management)
 - [Configuration](#configuration)
 - [Camera settings](#camera-settings)
@@ -32,6 +33,12 @@ FILE: name of the file you want to save in /tmp/sd/record/ (default returns imag
 http://IP:8080/cgi-bin/record.sh?time=TIME
 
 Start recording of a video TIME seconds long.
+
+## Privacy
+http://IP:8080/cgi-bin/privacy.sh?value=VALUE
+
+VALUE: on, off or status
+Set privacy on or off, or get the status. Privacy "on" means rtsp and snapshot disabled, privacy "off" means rtsp and snapshot enabled.
 
 ## Motion events management
 ### List directories
