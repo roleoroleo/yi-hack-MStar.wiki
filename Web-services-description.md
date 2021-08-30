@@ -127,6 +127,7 @@ http://IP:8080/cgi-bin/camera_settings.sh?conf=value
 | switch_on | yes/no | Switch on/off the video on the camera |
 | save_video_on_motion | yes/no | If enabled, video will be saved only when a motion is detected. If disabled, video will be always saved. (It takes effect only if recording is enabled)  |
 | sensitivity | low/medium/high | Detection sensitivity (low, medium or high) |
+| baby_crying_detect| yes/no | Enable baby crying detection |
 | led | yes/no | Set status led on or off |
 | ir | yes/no | Enable IR led for night vision |
 | rotate | yes/no | Enable image rotation for ceiling mount |
@@ -167,6 +168,7 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 | ftpd | start/stop/status | busybox/pure-ftpd | N/A | ftpd: use param1 to set which daemon use |
 | mqtt | start/stop/status | N/A | N/A | mqtt to send motion events to a broker |
 | mp4record | start/stop/status | N/A | N/A | mp4record (yi program that saves mp4 videos) |
+| all | start/stop/status | N/A | N/A | all above services |
 
 ## PTZ
 ### Move manually
@@ -195,7 +197,7 @@ Add the message you want to speech in clear text in the payload and send it with
 http://IP:8080/cgi-bin/speaker.sh
 
 Add the raw audio in the payload and send it with the POST method.
-The format must be 16 KHz, 16 bit, mono (S16LE).
+The format must be 8 KHz, 16 bit, mono (S16LE).
 
 ## Wifi
 ### Scan
