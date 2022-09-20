@@ -33,13 +33,13 @@ If you want to use binary sensor, configure your cam as an MQTT sensor:
 Configure Home Assistant adding a binary sensor like this.
 
 ```
-binary_sensor:
-  - platform: mqtt
-    name: "Motion detection - kitchen"
-    state_topic: "home-assistant/kitchen/motion_detection"
-    payload_on: "ON"
-    qos: 1
-    off_delay: 10
+mqtt:
+  binary_sensor:
+    - state_topic: "home-assistant/kitchen/motion_detection"
+      name: "Motion detection - kitchen"
+      payload_on: "motion_start"
+      payload_off: "motion_stop"
+      qos: 1
 ```
 
 When a motion is detected the sensor will turn on.
@@ -57,10 +57,10 @@ If you want to use this feature, configure your cam as an MQTT sensor:
 Configure Home Assistant adding an MQTT camera like this and add, if you want, a picture-glance to lovelace.
 
 ```
-camera:
-  - platform: mqtt
-    name: "Motion picture - kitchen"
-    topic: home-assistant/kitchen/motion_detection_image
+mqtt:
+  camera:
+    - topic: "home-assistant/kitchen/motion_detection_image"
+      name: "Motion detection image - kitchen"
 ```
 
 When a motion is detected a jpeg in binary format will be sent to the topic.
