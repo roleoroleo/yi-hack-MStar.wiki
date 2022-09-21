@@ -1,4 +1,4 @@
-tested on Home Assistant >= 0.110
+tested on Home Assistant >= 2022.06
 
 # Custom integration
 If you want to integrate your cam automagically, please visit this repo:
