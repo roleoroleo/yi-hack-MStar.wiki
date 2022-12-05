@@ -186,7 +186,18 @@ DIRECTION=left, right, up or down (required option).
 TIME=period of movement (default 0.3 s).
 
 ### Go to preset
-http://IP:8080/cgi-bin/preset.sh?num=NUMBER
+http://IP:8080/cgi-bin/preset.sh?action=go_preset&num=NUMBER
+
+NUMBER=preset number (required option).
+
+
+### Add preset
+http://IP:8080/cgi-bin/preset.sh?action=add_preset&name=NAME
+
+NAME=preset name (required option, no space char allowed).
+
+### Delete preset
+http://IP:8080/cgi-bin/preset.sh?action=del_preset&num=NUMBER
 
 NUMBER=preset number (required option).
 
