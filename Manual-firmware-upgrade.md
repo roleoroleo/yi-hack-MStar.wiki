@@ -1,4 +1,4 @@
-If you don't want to upgrade your cam man with the OTA feature, you can use two different procedures:
+If you don't want to upgrade your cam with the OTA feature, you can use two different procedures:
 
 1. Using the standard installation described in the readme page.
 2. Using the procedure described below.
